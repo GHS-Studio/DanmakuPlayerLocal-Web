@@ -13,6 +13,8 @@
 <video id="video" preload="auto" data-setup="{}" webkit-playsinline=""></video>
 </div>
 <script>
+var videoUrl='https://cloud.vernawatson.top/d/zgyd/bili/fh/%E7%BC%93%E5%AD%98/115529520059566/c_33908461525/80/video.m4s',
+	danmakuUrl='https://cloud.vernawatson.top/d/zgyd/bili/fh/%E7%BC%93%E5%AD%98/115529520059566/c_33908461525/danmaku.xml';
 load_fail=[
 	function(){
 		var div=document.createElement('div');
@@ -37,6 +39,14 @@ load_fail=[
 			URL.revokeObjectURL(fileUrl);
 			URL.revokeObjectURL(xmlUrl);
 		});
+	},
+	auto:function(){
+		init.abp();
+		var video=document.getElementById('video');
+		video.src=videoUrl;
+		CommentLoader(danmakuUrl, abpinst.cmManager);
+		var p=video.play();
+		if(p&&p.catch)p.catch(function(){});
 	},
 	abp:function(){
 		if(window.abpinst)return;
@@ -79,6 +89,7 @@ load_fail=[
 		document.body.style.overflow='hidden';
 	}
 }
+window.addEventListener('load', init.auto);
 </script>
 <br>
 
