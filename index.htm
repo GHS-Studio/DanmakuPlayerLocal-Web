@@ -45,15 +45,20 @@ load_fail=[
 		var video=document.getElementById('video');
 		video.src=videoUrl;
 		CommentLoader(danmakuUrl, abpinst.cmManager);
-		var p=video.play();
-		if(p&&p.catch)p.catch(function(){});
 	},
 	abp:function(){
 		if(window.abpinst)return;
-		var abpOptions={scale:1,opacity:1,speed:1,useCSS:false,autoOpacity:false}
+		var abpOptions={scale:1,opacity:1,speed:1,useCSS:true,autoOpacity:false,autoPlay:true,defaultFull:true,theme:'bilibili'}
 		try{
-			var settings=localStorage.html5Settings||'{}';
-			settings=JSON.parse(settings);
+			var settings=JSON.parse(localStorage.html5Settings||'{}');
+			if(!localStorage.html5Defaults){
+				settings.useCSS=true;
+				settings.theme='bilibili';
+				settings.autoPlay=true;
+				settings.defaultFull=true;
+				localStorage.html5Settings=JSON.stringify(settings);
+				localStorage.html5Defaults='1';
+			}
 			abpOptions=Object.assign(abpOptions,settings);
 		} catch(e) {}
 		window.abpinst = ABP.create(document.getElementById("player"), {
